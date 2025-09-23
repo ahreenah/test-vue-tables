@@ -5,11 +5,11 @@ import { RouterLink, RouterView } from 'vue-router'
 <template>
   <div class="layout">
     <header>
-      <nav>
-        <RouterLink to="/">Продажи</RouterLink>
-        <RouterLink to="/orders">Заказы</RouterLink>
-        <RouterLink to="/stocks">Склады</RouterLink>
-        <RouterLink to="/income">Доходы</RouterLink>
+      <nav class="nav">
+        <RouterLink to="/" class="nav-link">Продажи</RouterLink>
+        <RouterLink to="/orders" class="nav-link">Заказы</RouterLink>
+        <RouterLink to="/stocks" class="nav-link">Склады</RouterLink>
+        <RouterLink to="/income" class="nav-link">Доходы</RouterLink>
       </nav>
     </header>
     <div class="page-content">
@@ -24,29 +24,34 @@ header {
   padding: 0 30px;
 }
 
-nav {
+.nav-link {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  padding: 3px;
+}
+
+.nav {
   width: 100%;
   font-size: 12px;
   text-align: center;
-  margin-top: 2rem;
+  display: flex;
+  font-size: 1.2rem;
 }
 
-nav a.router-link-exact-active {
+nav .nav-link.router-link-exact-active {
   color: var(--color-text);
+  background-color: hsla(160, 100%, 90%, 1);
+  border-bottom: 2px solid hsla(160, 100%, 37%, 1);
 }
 
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
+.nav-link:hover {
+  border-bottom: 2px solid hsla(160, 100%, 37%, 1);
 }
 
-nav a {
+.nav .nav-link {
   display: inline-block;
   padding: 0 1rem;
   border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
 }
 
 .layout {
@@ -68,23 +73,10 @@ nav a:first-of-type {
     place-items: center;
   }
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  nav {
+  .nav {
     text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
 
     padding: 1rem 0;
-    margin-top: 1rem;
   }
 }
 </style>
