@@ -70,14 +70,26 @@ async function onRequest(props) {
 
 const dateFrom = ref('23.09.2025')
 const dateTo = ref('23.09.2025')
-const country = ref('')
-const region = ref('')
+interface SaleFilters {
+  country: string,
+  region: string
+}
+const filters = ref<SaleFilters>({ country: '', region: '' })
 
 
 watch([dateFrom, dateTo], () => {
   onRequest({ pagination: { page: 1, rowsPerPage: 10, sortBy: '', descending: '' } })
 })
 
+function rowFilterFunction(sale: Sale): boolean {
+  // move here logic from filterRecords to filter one record
+  if ((filters.value.country === '') || (sale.country_name.toLocaleLowerCase().includes(filters.value.country.toLocaleLowerCase()))) {
+    if ((filters.value.region === '') || (sale.region_name.toLocaleLowerCase().includes(filters.value.region.toLocaleLowerCase()))) {
+      return true
+    }
+  }
+  return false
+}
 </script>
 
 <template>
@@ -112,8 +124,12 @@ watch([dateFrom, dateTo], () => {
             </template>
           </q-input>
         </div>
+        <div class="filters-col">
+          <q-input filled v-model="filters.country" label="Страна" />
+          <q-input filled v-model="filters.region" label="Регион" />
+        </div>
       </q-form>
-      <q-table title="Продажи" :rows="rows" :columns="columns" row-key="id" :loading="loading"
+      <q-table title="Продажи" :rows="rows.filter(rowFilterFunction)" :columns="columns" row-key="id" :loading="loading"
         v-model:pagination="pagination" :rows-per-page-options="[10]" @request="onRequest">
         <template v-slot:loading>
           <q-inner-loading showing color="primary" />
