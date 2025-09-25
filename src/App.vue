@@ -9,7 +9,7 @@ import { RouterLink, RouterView } from 'vue-router'
         <RouterLink to="/" class="nav-link">Продажи</RouterLink>
         <RouterLink to="/orders" class="nav-link">Заказы</RouterLink>
         <RouterLink to="/stocks" class="nav-link">Склады</RouterLink>
-        <RouterLink to="/income" class="nav-link">Доходы</RouterLink>
+        <RouterLink to="/incomes" class="nav-link">Доходы</RouterLink>
       </nav>
     </header>
     <div class="page-content">
@@ -36,6 +36,8 @@ header {
   text-align: center;
   display: flex;
   font-size: 1.2rem;
+  padding: 18px 0 30px;
+  overflow-x: auto;
 }
 
 nav .nav-link.router-link-exact-active {
@@ -78,6 +80,7 @@ nav .nav-link.router-link-exact-active {
 
     padding: 1rem 0;
   }
+
 }
 </style>
 
@@ -100,11 +103,29 @@ nav .nav-link.router-link-exact-active {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  width: calc(100% - 760px);
 }
 
 .statistics {
   display: flex;
   justify-content: space-between;
+  flex-direction: column;
+}
+
+.chart-wrapper {
+  padding: 40px 0;
+}
+
+@media(width >=1024px) {
+  .filters-and-table {
+    width: 50%;
+  }
+
+  .chart-wrapper {
+    width: 50%;
+  }
+
+  .statistics {
+    flex-direction: row;
+  }
 }
 </style>

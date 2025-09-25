@@ -44,8 +44,6 @@ export default function useChart<RowType>(
         labels: {
           formatter: (v: number) =>
             formatY ? formatY(possibleYOptions.value[v], undefined) : possibleYOptions.value[v],
-          minWidth: 200,
-          maxWidth: 200,
         },
         title: {
           text: yChartField.value.label,

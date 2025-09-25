@@ -82,7 +82,6 @@ watch([dateFrom, dateTo], () => {
 })
 
 function rowFilterFunction(order: Order): boolean {
-  // move here logic from filterRecords to filter one record
   if ((filters.value.barcode === '') || (String(order.barcode).includes(filters.value.barcode))) {
     if ((filters.value.oblast === '') || (order.oblast.toLocaleLowerCase().includes(filters.value.oblast.toLocaleLowerCase()))) {
       return true
@@ -115,8 +114,8 @@ const { xChartField, yChartField, chartOptions, series } = useChart(columns, row
         </template>
       </q-table>
     </div>
-    <div>
-      <ApexChart width="700" type="scatter" :options="chartOptions" :series="series"></apexchart>
+    <div class="chart-wrapper">
+      <ApexChart type="scatter" :options="chartOptions" :series="series"></apexchart>
       <q-form style="margin-left: 30px;">
         <q-select label="Ось Y" :options="columns" v-model="yChartField" option-label="label" />
         <q-select label="Ось X" :options="columns" v-model="xChartField" option-label="label" />
