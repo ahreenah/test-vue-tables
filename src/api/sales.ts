@@ -64,10 +64,17 @@ export async function getSales({
   dateFrom,
   dateTo,
 }: SalesRequestParams): Promise<ListResponse<Sale>> {
-  return await fetchApi<ListResponse<Sale>>('GET', '/sales', {
+  const response = await fetchApi<ListResponse<Sale>>('GET', '/sales', {
     dateFrom,
     limit,
     page,
     ...(dateTo ? { dateTo } : {}),
   })
+  return {
+    ...response,
+    data: response.data.map((item) => ({
+      ...item,
+      total_price: Number(item.total_price).toFixed(2),
+    })),
+  }
 }
