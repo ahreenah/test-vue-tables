@@ -1,6 +1,6 @@
 <template>
 
-  <q-input filled v-model="date" :label="label">
+  <q-input filled v-model="date" :label="label" :disable="disabled">
     <template v-slot:append>
       <q-icon name="event" class="cursor-pointer">
         <q-popup-proxy cover transition-show="scale" transition-hide="scale">
@@ -19,6 +19,7 @@
 const date = defineModel<string>()
 
 const { label } = defineProps<{
-  label: string
+  label: string,
+  disabled?: boolean
 }>()
 </script>

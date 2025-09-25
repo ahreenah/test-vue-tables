@@ -108,7 +108,7 @@ const { xChartField, yChartField, chartOptions, series } = useChart(columns, row
           <q-input filled v-model="filters.barcode" label="Штрих-код" />
         </div>
       </q-form>
-      <q-table title="Продажи" :rows="rows.filter(rowFilterFunction)" :columns="columns" row-key="id" :loading="loading"
+      <q-table title="Заказы" :rows="rows.filter(rowFilterFunction)" :columns="columns" row-key="id" :loading="loading"
         v-model:pagination="pagination" :rows-per-page-options="[PAGE_SIZE]" @request="onRequest">
         <template v-slot:loading>
           <q-inner-loading showing color="primary" />

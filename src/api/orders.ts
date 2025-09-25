@@ -11,25 +11,25 @@ interface SalesRequestParams {
 
 export interface Order {
   // common fields
-  g_number: string
   date: string
   last_change_date: string
   supplier_article: string
   tech_size: string
   barcode: number
-  total_price: string
-  discount_percent: string
   warehouse_name: string
-  income_id: number
   category: string
-  odid: null
   brand: string
   subject: string
   nm_id: number
   // order-specific-fields
+  g_number: string
   oblast: string
   is_cancel: boolean
   cancel_dt: Nullable<string>
+  total_price: string
+  discount_percent: string
+  odid: null
+  income_id: number
 }
 
 export async function getOrders({
