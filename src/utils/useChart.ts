@@ -19,44 +19,53 @@ export default function useChart<RowType>(
     ...new Set(plotData.value.map((plotItem) => plotItem[1])),
   ])
 
-  const chartOptions = computed(() => ({
-    chart: {
-      id: 'vuechart-example',
-    },
-    xaxis: {
-      type: 'category', // important!
-      categories: [...new Set(plotData.value.map((plotItem) => plotItem[0]))],
-      rotate: 90,
-      title: {
-        text: xChartField.value.label,
+  const chartOptions = computed(() => {
+    const formatY = columns.find((column) => column.name === yChartField.value.name)?.format
+    const formatX = columns.find((column) => column.name === xChartField.value.name)?.format
+    return {
+      chart: {
+        id: 'vuechart-example',
       },
-    },
-    yaxis: {
-      type: 'category', // important!
-      categories: [...new Set(plotData.value.map((plotItem) => plotItem[1]))],
-      tickAmount: possibleYOptions.value.length + 1,
-      labels: {
-        formatter: (v: number) =>
-          possibleYOptions.value[v] ? String(possibleYOptions.value[v])?.substring(0, 20) : '',
-        minWidth: 200,
-        maxWidth: 200,
+      xaxis: {
+        type: 'category', // important!
+        categories: [...new Set(plotData.value.map((plotItem) => plotItem[0]))],
+        rotate: 90,
+        title: {
+          text: xChartField.value.label,
+        },
+        labels: {
+          formatter: (v: unknown) => (formatX ? formatX(v, undefined) : v),
+        },
       },
-      title: {
-        text: yChartField.value.label,
+      yaxis: {
+        type: 'category', // important!
+        categories: [...new Set(plotData.value.map((plotItem) => plotItem[1]))],
+        tickAmount: possibleYOptions.value.length + 1,
+        labels: {
+          formatter: (v: number) =>
+            formatY ? formatY(possibleYOptions.value[v], undefined) : possibleYOptions.value[v],
+          minWidth: 200,
+          maxWidth: 200,
+        },
+        title: {
+          text: yChartField.value.label,
+        },
+        min: -1,
+        max: possibleYOptions.value.length,
       },
-      min: -1,
-      max: possibleYOptions.value.length,
-    },
-  }))
-  const series = computed(() => [
-    {
-      name: 'series-1',
-      data: plotData.value.map((plotItem) => [
-        (chartOptions.value.xaxis.categories.indexOf(plotItem[0]) + 1) as number,
-        chartOptions.value.yaxis.categories.indexOf(plotItem[1]) as number,
-      ]),
-    },
-  ])
+    }
+  })
+  const series = computed(() => {
+    return [
+      {
+        name: 'series-1',
+        data: plotData.value.map((plotItem) => [
+          (chartOptions.value.xaxis.categories.indexOf(plotItem[0]) + 1) as number,
+          chartOptions.value.yaxis.categories.indexOf(plotItem[1]) as number,
+        ]),
+      },
+    ]
+  })
 
-  return { series, xChartField, yChartField, chartOptions, series }
+  return { series, xChartField, yChartField, chartOptions }
 }

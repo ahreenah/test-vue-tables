@@ -1,3 +1,4 @@
+import type { ListResponse } from '@/types/ListResponse'
 import { fetchApi } from '.'
 
 interface SalesRequestParams {
@@ -35,27 +36,6 @@ export interface Sale {
   category: string
   brand: string
   is_storno: null
-}
-
-interface ListResponseMeta {
-  current_page: number
-  from: number
-  last_page: number
-  to: number
-  total: number
-}
-
-interface ListResponseLinks {
-  first: string
-  last: string
-  prev: string
-  next: string
-}
-
-interface ListResponse<T> {
-  data: Array<T>
-  meta: ListResponseMeta
-  Links: ListResponseLinks
 }
 
 export async function getSales({
