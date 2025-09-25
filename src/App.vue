@@ -80,3 +80,31 @@ nav .nav-link.router-link-exact-active {
   }
 }
 </style>
+
+<style>
+.filters-cols {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  width: 100%;
+}
+
+.filters-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.filters-and-table {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: calc(100% - 760px);
+}
+
+.statistics {
+  display: flex;
+  justify-content: space-between;
+}
+</style>
