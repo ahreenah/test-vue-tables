@@ -1,7 +1,7 @@
 export default interface Pagination {
   page: number
   rowsPerPage: number
-  sortBy: string
+  sortBy: string | null
   descending: boolean
   rowsNumber?: number
 }
